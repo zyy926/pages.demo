@@ -1,0 +1,60 @@
+{
+  "topic": "HTML基础",
+  "duration": "30分钟",
+  "level": "初学者",
+  "summary": "学习了HTML的基本概念、标签语法和常用标签",
+  "key_points": [
+    {
+      "title": "HTML的作用",
+      "content": "HTML（超文本标记语言）定义网页的结构和内容，告诉浏览器这是什么（标题、段落、链接等），而不是长什么样（那是CSS的工作）"
+    },
+    {
+      "title": "标签语法",
+      "content": "HTML标签成对出现：<p>开始，</p>结束，像括号一样包裹内容。例如：<h1>标题</h1>"
+    },
+    {
+      "title": "核心标签",
+      "content": "常用标签包括：h1-h6（标题）、p（段落）、a（链接）、img（图片）、ul/ol/li（列表）、div（布局容器）"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "HTML的作用是什么？",
+      "user_answer": "B",
+      "correct_answer": "B",
+      "is_correct": true
+    },
+    {
+      "question": "哪个是正确的HTML标签写法？",
+      "user_answer": "B",
+      "correct_answer": "B",
+      "is_correct": true
+    },
+    {
+      "question": "插入图片应该用哪个标签？",
+      "user_answer": "C",
+      "correct_answer": "C",
+      "is_correct": true
+    }
+  ],
+  "accuracy": "100% (3/3)",
+  "code_examples": [
+    {
+      "language": "html",
+      "description": "基础HTML结构",
+      "code": "<!DOCTYPE html>\n<html>\n<head>\n    <title>我的网页</title>\n</head>\n<body>\n    <h1>Hello World</h1>\n    <p>这是我的第一个网页</p>\n</body>\n</html>"
+    }
+  ],
+  "achievements": [
+    "理解HTML的核心作用（结构 vs 样式 vs 交互）",
+    "掌握HTML标签的基本语法（成对标签）",
+    "认识常用HTML标签：h1、p、a、img",
+    "完成HTML入门测试（3/3 满分）"
+  ],
+  "next_steps": [
+    "创建一个完整的个人简介网页",
+    "学习列表标签（ul、ol、li）",
+    "学习布局容器（div、span）",
+    "准备学习CSS美化网页"
+  ]
+}

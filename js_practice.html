@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 基础知识练习</title>
+    <style>
+        body {
+            font-family: "微软雅黑", Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+            background: #f5f7fa;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+        .section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .output {
+            background: #eaf4fb;
+            border-left: 4px solid #3498db;
+            padding: 12px 16px;
+            border-radius: 0 6px 6px 0;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+        .label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>JavaScript 基础知识练习</h1>
+
+<!-- ======= 1. 变量的定义 ======= -->
+<div class="section">
+    <h2>一、变量的定义</h2>
+    <pre>
+// 使用 var 定义变量（函数作用域）
+var name = "Alice";
+
+// 使用 let 定义变量（块级作用域，推荐）
+let age = 20;
+
+// 使用 const 定义常量（不可重新赋值）
+const PI = 3.14159;
+
+console.log("姓名：" + name);
+console.log("年龄：" + age);
+console.log("圆周率：" + PI);
+    </pre>
+    <div class="label">运行结果：</div>
+    <div class="output" id="output1"></div>
+</div>
+
+<!-- ======= 2. 变量类型 ======= -->
+<div class="section">
+    <h2>二、变量类型</h2>
+    <pre>
+// 基本数据类型
+let num     = 42;           // Number（数字）
+let str     = "Hello JS";   // String（字符串）
+let bool    = true;         // Boolean（布尔值）
+let nothing = null;         // Null（空值）
+let undef;                  // Undefined（未定义）
+
+// 引用数据类型
+let arr  = [1, 2, 3];       // Array（数组）
+let obj  = { x: 10, y: 20 };// Object（对象）
+
+// 使用 typeof 检测类型
+console.log(typeof num   + " → " + num);
+console.log(typeof str   + " → " + str);
+console.log(typeof bool  + " → " + bool);
+console.log(typeof nothing + " → " + nothing);  // typeof null 返回 "object"（历史遗留）
+console.log(typeof undef + " → " + undef);
+console.log(typeof arr   + " → " + arr);
+console.log(typeof obj   + " → " + JSON.stringify(obj));
+    </pre>
+    <div class="label">运行结果：</div>
+    <div class="output" id="output2"></div>
+</div>
+
+<!-- ======= 3. 表达式 ======= -->
+<div class="section">
+    <h2>三、表达式</h2>
+    <pre>
+// 算术表达式
+let a = 10, b = 3;
+console.log("a + b = " + (a + b));   // 13
+console.log("a - b = " + (a - b));   // 7
+console.log("a * b = " + (a * b));   // 30
+console.log("a / b = " + (a / b));   // 3.333...
+console.log("a % b = " + (a % b));   // 1  （取余）
+console.log("a ** b = " + (a ** b)); // 1000（幂运算）
+
+// 比较表达式
+console.log("10 == '10'  → " + (10 == "10"));  // true  （宽松比较）
+console.log("10 === '10' → " + (10 === "10")); // false （严格比较）
+console.log("a > b       → " + (a > b));       // true
+
+// 逻辑表达式
+let x = true, y = false;
+console.log("x && y → " + (x && y));  // false
+console.log("x || y → " + (x || y));  // true
+console.log("!x     → " + (!x));       // false
+
+// 字符串拼接 / 模板字面量
+let firstName = "张", lastName = "三";
+console.log(`全名：${firstName}${lastName}`);
+    </pre>
+    <div class="label">运行结果：</div>
+    <div class="output" id="output3"></div>
+</div>
+
+<!-- ======= 4. 流程控制 ======= -->
+<div class="section">
+    <h2>四、流程控制</h2>
+    <pre>
+// --- if / else if / else ---
+let score = 85;
+if (score >= 90) {
+    console.log("成绩：优秀");
+} else if (score >= 75) {
+    console.log("成绩：良好");
+} else if (score >= 60) {
+    console.log("成绩：及格");
+} else {
+    console.log("成绩：不及格");
+}
+
+// --- switch ---
+let day = 3;
+switch (day) {
+    case 1: console.log("星期一"); break;
+    case 2: console.log("星期二"); break;
+    case 3: console.log("星期三"); break;
+    default: console.log("其他");
+}
+
+// --- for 循环 ---
+let sum = 0;
+for (let i = 1; i <= 5; i++) {
+    sum += i;
+}
+console.log("1~5 的总和：" + sum);   // 15
+
+// --- while 循环 ---
+let count = 1;
+let product = 1;
+while (count <= 5) {
+    product *= count;
+    count++;
+}
+console.log("5 的阶乘：" + product); // 120
+
+// --- for...of 遍历数组 ---
+let fruits = ["苹果", "香蕉", "橙子"];
+for (let fruit of fruits) {
+    console.log("水果：" + fruit);
+}
+    </pre>
+    <div class="label">运行结果：</div>
+    <div class="output" id="output4"></div>
+</div>
+
+<!-- ======= 5. 函数 ======= -->
+<div class="section">
+    <h2>五、函数</h2>
+    <pre>
+// --- 函数声明 ---
+function greet(name) {
+    return "你好，" + name + "！";
+}
+console.log(greet("同学"));
+
+// --- 函数表达式 ---
+const add = function(a, b) {
+    return a + b;
+};
+console.log("3 + 4 = " + add(3, 4));
+
+// --- 箭头函数（Arrow Function）---
+const multiply = (a, b) => a * b;
+console.log("6 × 7 = " + multiply(6, 7));
+
+// --- 默认参数 ---
+function power(base, exp = 2) {
+    return Math.pow(base, exp);
+}
+console.log("3 的平方：" + power(3));       // 9
+console.log("2 的 8 次方：" + power(2, 8)); // 256
+
+// --- 递归函数：计算斐波那契数列 ---
+function fibonacci(n) {
+    if (n <= 1) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+let fibSeq = [];
+for (let i = 0; i <= 7; i++) {
+    fibSeq.push(fibonacci(i));
+}
+console.log("斐波那契数列（前8项）：" + fibSeq.join(", "));
+    </pre>
+    <div class="label">运行结果：</div>
+    <div class="output" id="output5"></div>
+</div>
+
+<script>
+    // 将 console.log 的输出重定向到页面对应区域
+    function captureOutput(blockId, fn) {
+        const logs = [];
+        const origLog = console.log;
+        console.log = (...args) => logs.push(args.join(" "));
+        fn();
+        console.log = origLog;
+        document.getElementById(blockId).textContent = logs.join("\n");
+    }
+
+    // ---- 1. 变量的定义 ----
+    captureOutput("output1", () => {
+        var name = "Alice";
+        let age = 20;
+        const PI = 3.14159;
+        console.log("姓名：" + name);
+        console.log("年龄：" + age);
+        console.log("圆周率：" + PI);
+    });
+
+    // ---- 2. 变量类型 ----
+    captureOutput("output2", () => {
+        let num     = 42;
+        let str     = "Hello JS";
+        let bool    = true;
+        let nothing = null;
+        let undef;
+        let arr  = [1, 2, 3];
+        let obj  = { x: 10, y: 20 };
+        console.log(typeof num   + " → " + num);
+        console.log(typeof str   + " → " + str);
+        console.log(typeof bool  + " → " + bool);
+        console.log(typeof nothing + " → " + nothing);
+        console.log(typeof undef + " → " + undef);
+        console.log(typeof arr   + " → " + arr);
+        console.log(typeof obj   + " → " + JSON.stringify(obj));
+    });
+
+    // ---- 3. 表达式 ----
+    captureOutput("output3", () => {
+        let a = 10, b = 3;
+        console.log("a + b = " + (a + b));
+        console.log("a - b = " + (a - b));
+        console.log("a * b = " + (a * b));
+        console.log("a / b = " + (a / b));
+        console.log("a % b = " + (a % b));
+        console.log("a ** b = " + (a ** b));
+        console.log("10 == '10'  → " + (10 == "10"));
+        console.log("10 === '10' → " + (10 === "10"));
+        console.log("a > b       → " + (a > b));
+        let x = true, y = false;
+        console.log("x && y → " + (x && y));
+        console.log("x || y → " + (x || y));
+        console.log("!x     → " + (!x));
+        let firstName = "张", lastName = "三";
+        console.log(`全名：${firstName}${lastName}`);
+    });
+
+    // ---- 4. 流程控制 ----
+    captureOutput("output4", () => {
+        let score = 85;
+        if (score >= 90) {
+            console.log("成绩：优秀");
+        } else if (score >= 75) {
+            console.log("成绩：良好");
+        } else if (score >= 60) {
+            console.log("成绩：及格");
+        } else {
+            console.log("成绩：不及格");
+        }
+        let day = 3;
+        switch (day) {
+            case 1: console.log("星期一"); break;
+            case 2: console.log("星期二"); break;
+            case 3: console.log("星期三"); break;
+            default: console.log("其他");
+        }
+        let sum = 0;
+        for (let i = 1; i <= 5; i++) sum += i;
+        console.log("1~5 的总和：" + sum);
+        let count = 1, product = 1;
+        while (count <= 5) { product *= count; count++; }
+        console.log("5 的阶乘：" + product);
+        let fruits = ["苹果", "香蕉", "橙子"];
+        for (let fruit of fruits) console.log("水果：" + fruit);
+    });
+
+    // ---- 5. 函数 ----
+    captureOutput("output5", () => {
+        function greet(name) { return "你好，" + name + "！"; }
+        console.log(greet("同学"));
+        const add = function(a, b) { return a + b; };
+        console.log("3 + 4 = " + add(3, 4));
+        const multiply = (a, b) => a * b;
+        console.log("6 × 7 = " + multiply(6, 7));
+        function power(base, exp = 2) { return Math.pow(base, exp); }
+        console.log("3 的平方：" + power(3));
+        console.log("2 的 8 次方：" + power(2, 8));
+        function fibonacci(n) {
+            if (n <= 1) return n;
+            return fibonacci(n - 1) + fibonacci(n - 2);
+        }
+        let fibSeq = [];
+        for (let i = 0; i <= 7; i++) fibSeq.push(fibonacci(i));
+        console.log("斐波那契数列（前8项）：" + fibSeq.join(", "));
+    });
+</script>
+
+</body>
+</html>
